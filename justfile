@@ -1,5 +1,6 @@
 # Update all flake inputs and push the updated lock
 update:
+    git pull --rebase
     nix flake update
     git add flake.lock
     git diff --cached --quiet || (git commit -m "chore: update flake inputs" && git push)
